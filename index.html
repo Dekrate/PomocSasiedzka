@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#059669">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PomocSąsiedzka">
+  <meta name="description" content="Community micro-volunteering platform connecting seniors with volunteers">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="#">
+  <title>PomocSąsiedzka</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+  // Generate PNG icons dynamically for PWA
+  (function() {
+    function generateIcon(size) {
+      var c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      var ctx = c.getContext('2d');
+      var r = size * 0.2;
+
+      // Background gradient
+      var grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#059669');
+      grad.addColorStop(1, '#047857');
+
+      // Rounded rect via path
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Emoji 🤝
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = (size * 0.6) + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.fillText('🤝', size/2, size/2 + size * 0.05);
+
+      return c.toDataURL('image/png');
+    }
+
+    // Set apple touch icon
+    var link = document.getElementById('apple-touch-icon');
+    if (link) link.href = generateIcon(192);
+  })();
+  </script>
+  <style>
+    .ripple-active::after {
+      animation: rippleEffect 0.5s ease-out !important;
+      opacity: 1 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

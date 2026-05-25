@@ -1,0 +1,12 @@
+{
+  "name": "pomocsasiedzka-e2e",
+  "private": true,
+  "scripts": {
+    "test": "node test.js",
+    "test:headed": "HEADED=true node test.js",
+    "test:serve": "node server.js"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

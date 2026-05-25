@@ -1,0 +1,33 @@
+{
+  "date": "2026-05-25T07:44:05.357Z",
+  "passed": 74,
+  "failed": 0,
+  "total": 74,
+  "screenshots": [
+    "01-splash.png",
+    "02-language-pl.png",
+    "03-role-senior.png",
+    "04-senior-home.png",
+    "05-tasks.png",
+    "06-confirmation.png",
+    "07-waiting.png",
+    "08-senior-summary.png",
+    "09-after-rating.png",
+    "10-emergency.png",
+    "11-back-home.png",
+    "12a-language-en.png",
+    "12-volunteer-map.png",
+    "13-map-detail.png",
+    "14-task-detail.png",
+    "15-task-accepted.png",
+    "16-arrived.png",
+    "17-volunteer-summary.png",
+    "18-impact-dashboard.png",
+    "19-tasks-list.png",
+    "20-tasks-history.png",
+    "21-back-to-map.png",
+    "22-lang-toggle.png"
+  ],
+  "failures": [],
+  "success": true
+}

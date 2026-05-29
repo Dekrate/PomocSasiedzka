@@ -163,7 +163,29 @@ Następnie otwórz `http://localhost:3000` (lub inny port) w przeglądarce.
 
 ---
 
-## Przypadek 8: Dostępność (podstawowa)
+## Przypadek 8: Profil Seniora
+
+**Cel:** Weryfikacja widoku profilu seniora oraz nawigacji do niego z różnych ekranów.  
+**Warunek wstępny:** Senior Zofia Kowalska jest zalogowana (ekran główny seniora).
+
+| Lp. | Akcja | Oczekiwany rezultat | Status |
+|-----|-------|---------------------|--------|
+| 1 | Na ekranie głównym seniora kliknij przycisk z inicjałami "ZK" obok przycisku języka 🌐 | Otwiera się ekran "Mój Profil" z awatarem Zofii | ☐ |
+| 2 | Sprawdź dane profilu: imię i nazwisko "Zofia Kowalska", wiek "78 lat", lokalizacja | Wszystkie dane są widoczne | ☐ |
+| 3 | Sprawdź ocenę: ★★★★☆ 4.8 | Ocena widoczna w zielonej karcie | ☐ |
+| 4 | Sprawdź sekcję "Bio" z opisem Zofii | Opis jest widoczny i czytelny | ☐ |
+| 5 | Sprawdź siatkę statystyk: "Pomoc otrzymana: 12 razy", "Czas zaoszczędzony: 8h" | Dwie karty statystyk widoczne | ☐ |
+| 6 | Sprawdź sekcję badgy: "⭐ Ulubieniec sąsiadów", "☕ Zawsze uśmiechnięta" | Dwie odznaki w stylu pill widoczne | ☐ |
+| 7 | Kliknij przycisk "‹" (Wstecz) | Powrót do ekranu głównego seniora | ☐ |
+| 8 | Przejdź do ekranu szczegółów zadania jako ochotnik (kliknij kartę zadania na mapie) | Ekran szczegółów zadania | ☐ |
+| 9 | Kliknij kartę seniora (awatar + imię) w szczegółach zadania | Otwiera się profil Zofii Kowalskiej | ☐ |
+| 10 | Kliknij "Wstecz" | Powrót do szczegółów zadania | ☐ |
+| 11 | Na ekranie potwierdzenia zadania (senior) kliknij kartę seniora z inicjałami ZK | Otwiera się profil Zofii Kowalskiej | ☐ |
+| 12 | Kliknij "Wstecz" | Powrót do potwierdzenia | ☐ |
+
+---
+
+## Przypadek 9: Dostępność (podstawowa)
 
 | Lp. | Kryterium | Status |
 |-----|-----------|--------|

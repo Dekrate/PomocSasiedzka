@@ -92,6 +92,7 @@ const App = {
       case 'senior-summary': screenContent = Screens.seniorSummary(); break;
       case 'impact-dashboard': screenContent = Screens.impactDashboard(); break;
       case 'mytasks': screenContent = Screens.myTasks(); break;
+      case 'senior-profile': screenContent = Screens.seniorProfile(); break;
       case 'cancel-request': screenContent = Screens.cancelRequest(); break;
       default:
         console.error('Unknown screen:', screenName);
@@ -335,6 +336,10 @@ const App = {
         this.handleSwitchTasksTab(target);
         break;
 
+      case 'seniorProfile':
+        this.handleSeniorProfile();
+        break;
+
       default:
         console.log('Unknown action:', action);
     }
@@ -424,6 +429,7 @@ const App = {
       case 'senior-summary': screenContent = Screens.seniorSummary(); break;
       case 'impact-dashboard': screenContent = Screens.impactDashboard(); break;
       case 'mytasks': screenContent = Screens.myTasks(); break;
+      case 'senior-profile': screenContent = Screens.seniorProfile(); break;
       case 'cancel-request': screenContent = Screens.cancelRequest(); break;
       default: return;
     }
@@ -589,6 +595,10 @@ const App = {
     const tab = target.dataset.tab;
     this.state.activeTasksTab = tab;
     this.reRenderCurrentScreen();
+  },
+
+  handleSeniorProfile() {
+    this.navigate('senior-profile', 'forward');
   }
 };
 

@@ -100,7 +100,12 @@ const Screens = {
             <div class="senior-time">${timeStr}</div>
             <div class="senior-location">📍 ${__('senior.location')}</div>
           </div>
-          <button class="lang-toggle-btn ripple-dark" data-action="toggle-language" title="Toggle language">🌐</button>
+          <div class="senior-header-actions">
+            <button class="senior-avatar-btn ripple-dark" data-action="seniorProfile" title="${__('profile.view_profile')}">
+              <span class="sab-initials">ZK</span>
+            </button>
+            <button class="lang-toggle-btn ripple-dark" data-action="toggle-language" title="Toggle language">🌐</button>
+          </div>
         </div>
       </div>
       <div class="senior-actions">
@@ -188,6 +193,21 @@ const Screens = {
       <div class="content">
         <div class="confirm-check">✅</div>
         <div class="confirm-title">${__('confirm.title')}</div>
+
+        <div class="confirm-senior-card ripple-dark" data-action="seniorProfile" style="cursor:pointer;">
+          <div class="confirm-avatar" style="background:var(--md-secondary-container);color:var(--md-on-secondary-container);">ZK</div>
+          <div class="confirm-vol-info">
+            <h4>Zofia Kowalska</h4>
+            <div class="vol-details">
+              <span>78 ${__('profile.years')}</span>
+              <span class="badge">★★★★☆ 4.8</span>
+            </div>
+            <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">
+              📅 ${__('profile.memberSince')}
+            </div>
+          </div>
+          <div style="margin-left:auto;font-size:22px;color:var(--md-on-surface-variant);">›</div>
+        </div>
 
         <div class="confirm-volunteer-card">
           <div class="confirm-avatar">MN</div>
@@ -433,7 +453,7 @@ const Screens = {
           </div>
         </div>
 
-        <div class="detail-senior-card">
+        <div class="detail-senior-card ripple-dark" data-action="seniorProfile" style="cursor:pointer;">
           <div class="detail-senior-avatar">${task.seniorInitials}</div>
           <div class="detail-senior-info">
             <h4>${task.seniorName}</h4>
@@ -444,6 +464,7 @@ const Screens = {
             </div>
             <div class="ds-stars">⭐⭐⭐⭐⭐</div>
           </div>
+          <div class="ds-chevron">›</div>
         </div>
 
         <div class="detail-description">
@@ -751,6 +772,78 @@ const Screens = {
         <div class="cancel-actions">
           <button class="md-btn md-btn-filled md-btn-full ripple" data-action="navigate" data-screen="task-categories">${__('cancel.try_again')}</button>
           <button class="md-btn md-btn-outlined md-btn-full ripple-dark" data-action="navigate" data-screen="senior-home">${__('cancel.back_home')}</button>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  // ============================================
+  // SCREEN 17: SENIOR PROFILE (Zofia Kowalska)
+  // ============================================
+  seniorProfile() {
+    const lang = App.state.language || 'pl';
+    const age = lang === 'pl' ? '78 lat' : '78 years';
+
+    return `
+    <div class="page profile-page active" data-screen="senior-profile">
+      ${this.appBar(__('profile.title'), true)}
+      <div class="content profile-container">
+        <!-- Avatar -->
+        <div class="profile-avatar">ZK</div>
+
+        <!-- Name & Basic Info -->
+        <div class="profile-header-text">
+          <div class="profile-name">Zofia Kowalska</div>
+          <div class="profile-age-location">
+            ${age} • ${__('senior.location')}
+          </div>
+          <div class="profile-member-since">📅 ${__('profile.memberSince')}</div>
+        </div>
+
+        <!-- Rating -->
+        <div class="profile-rating">
+          <span class="profile-stars">★★★★☆</span>
+          <span class="profile-rating-value">4.8</span>
+        </div>
+
+        <!-- Bio -->
+        <div class="profile-card">
+          <div class="profile-card-title">📖 ${__('common.loading').replace('...', '')}</div>
+          <p class="profile-bio-text">${__('profile.bio')}</p>
+        </div>
+
+        <!-- Detail Rows -->
+        <div class="profile-card">
+          <div class="profile-detail-row">
+            <span class="pdr-icon">📍</span>
+            <span class="pdr-label">${__('profile.location')}:</span>
+            <span class="pdr-value">Osiedle Zielone, Kraków</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="pdr-icon">🎂</span>
+            <span class="pdr-label">${__('profile.age')}:</span>
+            <span class="pdr-value">78 ${__('profile.years')}</span>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="profile-stats-grid">
+          <div class="profile-stat-card">
+            <div class="psc-icon">🆘</div>
+            <div class="psc-number">12</div>
+            <div class="psc-label">${__('profile.helpReceived')}</div>
+          </div>
+          <div class="profile-stat-card">
+            <div class="psc-icon">⏱</div>
+            <div class="psc-number">8h</div>
+            <div class="psc-label">${__('profile.timeSaved')}</div>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="profile-badges">
+          <div class="profile-badge">${__('profile.badge1')}</div>
+          <div class="profile-badge">${__('profile.badge2')}</div>
         </div>
       </div>
     </div>`;

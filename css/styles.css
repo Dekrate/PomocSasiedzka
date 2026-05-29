@@ -2331,6 +2331,259 @@ body {
 }
 
 /* ============================================
+   SENIOR PROFILE
+   ============================================ */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 16px 32px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--md-primary) 0%, var(--md-primary-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--md-on-primary);
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+  letter-spacing: 1px;
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.profile-header-text {
+  text-align: center;
+  animation: fadeInUp 0.5s ease-out 0.1s both;
+}
+
+.profile-name {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--md-on-background);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.profile-age-location {
+  font-size: 15px;
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.profile-member-since {
+  font-size: 13px;
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.profile-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--md-primary-container);
+  border-radius: 100px;
+  animation: fadeInUp 0.5s ease-out 0.15s both;
+}
+
+.profile-stars {
+  color: #F59E0B;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.profile-rating-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--md-on-primary-container);
+}
+
+.profile-card {
+  width: 100%;
+  padding: 16px 18px;
+  background: var(--md-surface);
+  border-radius: 20px;
+  box-shadow: var(--md-elevation-1);
+  animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+.profile-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  margin-bottom: 8px;
+}
+
+.profile-bio-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--md-on-surface-variant);
+}
+
+.profile-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.profile-detail-row + .profile-detail-row {
+  border-top: 1px solid var(--md-surface-variant);
+}
+
+.pdr-icon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pdr-label {
+  font-size: 14px;
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.pdr-value {
+  font-size: 14px;
+  color: var(--md-on-surface);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.profile-stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  animation: fadeInUp 0.5s ease-out 0.25s both;
+}
+
+.profile-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 12px;
+  background: var(--md-surface);
+  border-radius: 20px;
+  box-shadow: var(--md-elevation-1);
+  text-align: center;
+}
+
+.profile-stat-card .psc-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.profile-stat-card .psc-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--md-primary);
+  line-height: 1.2;
+}
+
+.profile-stat-card .psc-label {
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.profile-badges {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  animation: fadeInUp 0.5s ease-out 0.3s both;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--md-elevation-1);
+  white-space: nowrap;
+}
+
+/* Senior Avatar Button (in senior-home header) */
+.senior-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.senior-avatar-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.senior-avatar-btn:active {
+  background: rgba(255,255,255,0.35);
+  transform: scale(0.95);
+}
+
+.senior-avatar-btn .sab-initials {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--md-on-primary);
+  letter-spacing: 0.5px;
+}
+
+/* Chevron on detail senior card */
+.ds-chevron {
+  font-size: 24px;
+  color: var(--md-on-surface-variant);
+  align-self: center;
+  margin-left: auto;
+  padding-left: 8px;
+}
+
+/* Responsive adjustments for profile */
+@media (max-width: 380px) {
+  .profile-avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 32px;
+  }
+
+  .profile-name {
+    font-size: 22px;
+  }
+
+  .profile-stat-card .psc-number {
+    font-size: 22px;
+  }
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 @media (min-width: 480px) {

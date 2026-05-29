@@ -328,7 +328,7 @@ async function main() {
       await sleep(500);
 
       // Assert volunteer info card (Mateusz)
-      const volName = await page.textContent('.confirm-vol-info h4');
+      const volName = await page.textContent('.confirm-volunteer-card .confirm-vol-info h4');
       await assert(
         volName.includes('Mateusz'),
         `Volunteer name "${volName}" visible`,
@@ -861,6 +861,133 @@ async function main() {
       }
 
       await takeScreenshot(page, '22-lang-toggle.png');
+    });
+
+    // ═════════════════════════════════════════════════════════════════════
+    // SUITE 4: SENIOR PROFILE
+    // ═════════════════════════════════════════════════════════════════════
+    console.log('\n' + '='.repeat(60));
+    console.log('👤 SUITE 4: SENIOR PROFILE');
+    console.log('='.repeat(60));
+
+    // --- Step 23: Navigate to Task Detail from Map ---
+    await runStep(page, '23', 'Navigate to Task Detail', async () => {
+      // We're on the map page. Click first task card header
+      await page.click('.sheet-task-card:first-child .stc-header');
+      await page.waitForSelector('.detail-page.active', { timeout: TIMEOUT });
+      await sleep(400);
+
+      const seniorCard = await page.isVisible('.detail-senior-card');
+      await assert(seniorCard, 'Senior info card visible on detail page', '23');
+
+      await takeScreenshot(page, '23-task-detail-senior.png');
+    });
+
+    // --- Step 24: Click Senior Profile from Task Detail ---
+    await runStep(page, '24', 'Click Senior Profile from Task Detail', async () => {
+      // Click the senior info card (has data-action="seniorProfile")
+      await page.click('[data-action="seniorProfile"]');
+      await page.waitForSelector('.profile-page.active', { timeout: TIMEOUT });
+      await sleep(500);
+
+      // Verify profile title
+      const profileTitle = await page.textContent('.profile-page .title');
+      await assert(
+        profileTitle.includes('Profil') || profileTitle.includes('Profile'),
+        `Profile page title: "${profileTitle}"`,
+        '24'
+      );
+
+      // Verify Zofia Kowalska name is visible
+      const profileName = await page.isVisible('.profile-name');
+      const nameText = await page.textContent('.profile-name');
+      await assert(profileName, 'Profile name element visible', '24');
+      await assert(
+        nameText.includes('Zofia Kowalska'),
+        `Profile name is "Zofia Kowalska" (found: "${nameText}")`,
+        '24'
+      );
+
+      // Verify stats grid is visible
+      const statsGrid = await page.isVisible('.profile-stats-grid');
+      await assert(statsGrid, 'Profile stats grid visible', '24');
+
+      // Verify badges section is visible
+      const badges = await page.$$('.profile-badge');
+      await assert(
+        badges.length === 2,
+        `2 profile badges visible (found ${badges.length})`,
+        '24'
+      );
+
+      // Verify avatar is visible
+      const avatar = await page.isVisible('.profile-avatar');
+      await assert(avatar, 'Profile avatar visible', '24');
+
+      // Verify detail rows
+      const detailRows = await page.$$('.profile-detail-row');
+      await assert(
+        detailRows.length === 2,
+        `2 detail rows visible (found ${detailRows.length})`,
+        '24'
+      );
+
+      // Verify rating
+      const rating = await page.isVisible('.profile-rating');
+      await assert(rating, 'Profile rating section visible', '24');
+
+      await takeScreenshot(page, '24-senior-profile.png');
+    });
+
+    // --- Step 25: Back from Profile ---
+    await runStep(page, '25', 'Back from Profile', async () => {
+      // Click back button
+      await page.click('.back-btn');
+      await page.waitForSelector('.detail-page.active', { timeout: TIMEOUT });
+      await sleep(400);
+
+      await assert(true, 'Returned to task detail after profile back', '25');
+    });
+
+    // --- Step 26: Navigate to Senior Home and test profile link ---
+    await runStep(page, '26', 'Senior Home Profile Link', async () => {
+      // Navigate to senior home by changing role via JS and navigating
+      await page.evaluate(() => {
+        App.state.role = 'senior';
+        App.navigate('senior-home', 'forward');
+      });
+      await page.waitForSelector('.senior-home-page.active', { timeout: TIMEOUT });
+      await sleep(500);
+
+      // Check the senior avatar button is visible
+      const avatarBtn = await page.isVisible('.senior-avatar-btn');
+      await assert(avatarBtn, 'Senior avatar button visible on home page', '26');
+
+      // Click the avatar button
+      await page.click('.senior-avatar-btn');
+      await page.waitForSelector('.profile-page.active', { timeout: TIMEOUT });
+      await sleep(400);
+
+      // Verify profile loaded
+      const nameText = await page.textContent('.profile-name');
+      await assert(
+        nameText.includes('Zofia Kowalska'),
+        `Profile name "Zofia Kowalska" visible from senior home (found: "${nameText}")`,
+        '26'
+      );
+
+      await takeScreenshot(page, '26-senior-profile-from-home.png');
+    });
+
+    // --- Step 27: Back from Profile to Senior Home ---
+    await runStep(page, '27', 'Back to Senior Home', async () => {
+      // Click back button
+      await page.click('.back-btn');
+      await page.waitForSelector('.senior-home-page.active', { timeout: TIMEOUT });
+      await sleep(400);
+
+      await assert(true, 'Returned to senior home after profile back', '27');
+      await takeScreenshot(page, '27-back-to-senior-home.png');
     });
 
     // ─── Summary ──────────────────────────────────────────────────────

@@ -225,7 +225,20 @@ const i18n = {
     // Time labels
     'time.now': { pl: 'Teraz', en: 'Now' },
     'time.min_ago': { pl: 'min temu', en: 'min ago' },
-    'time.hours_ago': { pl: 'godz. temu', en: 'hours ago' }
+    'time.hours_ago': { pl: 'godz. temu', en: 'hours ago' },
+
+    // Senior Profile
+    'profile.title': { pl: 'Mój Profil', en: 'My Profile' },
+    'profile.memberSince': { pl: 'Członek od 2024', en: 'Member since 2024' },
+    'profile.helpReceived': { pl: 'Pomoc otrzymana: 12 razy', en: 'Help received: 12 times' },
+    'profile.timeSaved': { pl: 'Czas zaoszczędzony: 8h', en: 'Time saved: 8h' },
+    'profile.bio': { pl: 'Zofia jest emerytowaną nauczycielką, która mieszka sama w swoim mieszkaniu na Osiedlu Zielonym. Uwielbia czytać książki, rozwiązywać krzyżówki i pić herbatę z sąsiadami. Od 2024 roku korzysta z PomocSąsiedzkiej, aby znaleźć pomoc w codziennych sprawach.', en: 'Zofia is a retired teacher who lives alone in her apartment in Osiedle Zielone. She loves reading books, solving crosswords, and drinking tea with neighbors. Since 2024, she has been using NeighborHelp to find help with everyday tasks.' },
+    'profile.badge1': { pl: '⭐ Ulubieniec sąsiadów', en: '⭐ Neighborhood favorite' },
+    'profile.badge2': { pl: '☕ Zawsze uśmiechnięta', en: '☕ Always smiling' },
+    'profile.age': { pl: 'Wiek', en: 'Age' },
+    'profile.location': { pl: 'Lokalizacja', en: 'Location' },
+    'profile.years': { pl: 'lat', en: 'years' },
+    'profile.view_profile': { pl: 'Mój profil', en: 'My profile' }
   },
 
   translate(key) {
